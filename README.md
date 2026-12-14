@@ -8,3 +8,14 @@ can compare runs and learn from each other's choices.
 
 Contributions from any code are welcome. If you've already run Q1, you can
 share your result at the resolution you used.
+
+## Contributing with an AI agent
+
+Open this repository in your coding assistant and give it the following
+prompt with the path to your run.
+
+```text
+Read AGENTS.md and add my benchmark result from /path/to/my/simulation/.
+```
+
+Review the measurements and the parfile before submitting your pull request.
