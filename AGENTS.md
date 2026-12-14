@@ -20,10 +20,14 @@ Use it as the source of truth. Any code and resolution are welcome.
    the job allocation or host list. MPI ranks and GPUs can share nodes.
    Only convert a device count to nodes when the allocation and machine
    layout support that conversion.
+5. Look for the evolution code's revision in the run log or build records
+   tied to the executable. A checkout's current HEAD, a PR number or a
+   dependency version alone cannot establish the code version. Follow the
+   [version format](Q1/README.md#add-a-run) for verified revisions.
 
 If a required value is missing or conflicting, ask the contributor a
-specific question before adding the row. Use `—` for unknown finest grid
-spacing. Do not request extra files solely to fill this optional field.
+specific question before adding the row. Use `—` for unknown versions or
+finest grid spacings. Do not request extra files solely for optional fields.
 
 ## Calculate the measurements
 
@@ -78,6 +82,6 @@ Use the submitted run's own settings and counters for each new result.
 - Inspect the diff and untracked files. Preserve unrelated changes.
 - Show the contributor the proposed row, the source of the machine and
   node count, the timing calculation and any assumptions or uncertainties.
-  Include the spacing calculation when available.
+  Include the version source and spacing calculation when available.
 - Leave committing, pushing and opening a pull request to the contributor
   unless they ask you to handle those steps.
