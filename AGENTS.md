@@ -26,8 +26,8 @@ Use it as the source of truth. Any code and resolution are welcome.
    [version format](Q1/README.md#add-a-run) for verified revisions.
 
 If a required value is missing or conflicting, ask the contributor a
-specific question before adding the row. Use `—` for unknown versions or
-finest grid spacings. Do not request extra files solely for optional fields.
+specific question before adding the row. Use `—` for omitted optional fields.
+Do not request extra files or links solely for optional fields.
 
 ## Calculate the measurements
 
@@ -51,10 +51,10 @@ speed (M/h) = 3600 × (end time in M − start time in M) / evolution seconds
 
 ### CarpetX example
 
-For the [Z4cowGPU Vista run](Q1/Z4cowGPU/q1-Z4cowGPU-N4.par), the log
+For the [Z4cowGPU Vista run](Q1/Z4cowGPU/q1-Z4cowGPU-N4-600M.par), the log
 reports recovery at time zero. The final CarpetX performance block gives
-`Simulation time` of 26.6667 M and `total evolution time` of 707.633 s.
-This yields 135.66 M/h. With subcycling, multiplying iteration counts by
+`Simulation time` of 600 M and `total evolution time` of 15741.8 s.
+This yields 137.21 M/h. With subcycling, multiplying iteration counts by
 the coarse timestep can overstate the simulated time.
 
 The domain spans 800 M with 240 base cells per axis. Levels 0 through 8
@@ -66,14 +66,18 @@ Use the submitted run's own settings and counters for each new result.
 1. Check for an existing entry for the same run. If it's already recorded,
    report that and avoid duplicating it.
 2. Check the parfile for credentials or private information before copying.
-   If needed, request a shareable version. Keep logs, checkpoints and
-   simulation output out of Git.
+   If needed, request a shareable version. When the contributor asks to
+   attach waveform data, verify the time series belongs to the run and
+   copy it unchanged alongside the parfile. Keep logs, checkpoints and
+   other raw simulation output out of Git.
 3. Copy the parfile unchanged to `Q1/<code>/`, creating the directory if
    needed. Reuse an identical file or choose a distinct filename if the
    contents differ. Preserve previous results.
 4. Add one row using the [table template](Q1/README.md#add-a-run). Link
-   the parfile relative to `Q1/README.md`. Keep the evidence for the review
-   summary so the table stays easy to scan.
+   the parfile relative to `Q1/README.md`. Include any public waveform or
+   puncture track links the contributor provides for this run under
+   [optional diagnostics](Q1/README.md#optional-diagnostics). Keep the
+   evidence for the review summary so the table stays easy to scan.
 
 ## Verify and report
 

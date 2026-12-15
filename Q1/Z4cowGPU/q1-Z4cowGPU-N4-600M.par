@@ -34,7 +34,7 @@ ActiveThorns = "
 
 Cactus::cctk_show_schedule = yes
 Cactus::presync_mode       = "mixed-error"
-Cactus::terminate          = "iteration"
+Cactus::terminate          = "time"
 Cactus::cctk_itlast        = $itlast
 Cactus::cctk_final_time    = $final_time
 
@@ -234,7 +234,7 @@ IO::recover_dir                     = "../checkpoint"
 IO::checkpoint_ID                   = no
 IO::checkpoint_every                = 256 * 185
 IO::checkpoint_every_walltime_hours = 1.9
-IO::checkpoint_on_terminate         = no
+IO::checkpoint_on_terminate         = yes
 IO::recover                         = "autoprobe"
 #
 CarpetX::checkpoint_method      = "openpmd"
