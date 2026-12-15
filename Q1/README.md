@@ -2,7 +2,7 @@
 
 | Code | Version (optional) | Machine | Nodes | Finest Δx/M (optional) | Speed (M/h) | Parfile | Diagnostics (optional) |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| Z4cowGPU | — | TACC Vista | 4 | 5/384 | 137.21 | [q1-Z4cowGPU-N4-600M.par](Z4cowGPU/q1-Z4cowGPU-N4-600M.par) | [waveform](Z4cowGPU/q1-Z4cowGPU-N4-600M-psi4-22-r60.png) · [raw data](Z4cowGPU/q1-Z4cowGPU-N4-600M-psi4-22-r60.tsv) |
+| Z4cowGPU | [SpacetimeX@6deff88f](https://github.com/EinsteinToolkit/SpacetimeX/commit/6deff88f6fdbf6a5afed06d914fd8e56a279a321)<br>[CarpetX@48ed5ca3](https://github.com/EinsteinToolkit/CarpetX/commit/48ed5ca3127efc56fbcb793b68127dd7e26028fe) | TACC Vista | 4 | 5/384 | 137.21 | [q1-Z4cowGPU-N4-600M.par](Z4cowGPU/q1-Z4cowGPU-N4-600M.par) | [waveform](Z4cowGPU/q1-Z4cowGPU-N4-600M-psi4-22-r60.png) · [raw data](Z4cowGPU/q1-Z4cowGPU-N4-600M-psi4-22-r60.tsv) |
 
 Speed is the simulated time advanced in units of M per wall-clock hour of
 evolution, excluding initialization. Report the speed of the whole run across
