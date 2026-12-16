@@ -1,0 +1,230 @@
+# wide15 (2026-12-15): wall-time at the post-fix stability limit (wide12-14), 8 ranks x 1 thread to match wide7.
+# wide7/wf-rk423-34.par with only Time::dtfac changed to 0.45 (tm-rk4-41: unchanged repeat, noise control).
+# wide7 (2026-12-12): rerun of wide2/wl-rk423-34.par, unchanged, with the Hermite fix (Carpet 20803d2,
+# synchronise the Hermite fill on the parent). Compare with wide2 to see the bug's effect.
+# wide2 step ladder (2026-12-11): waveform accuracy against step size.
+# Source c28-rk423-herm-34.par (big-table row, constraints every 28) with the wide1 pilot's changes:
+# Brill scaled x2 (sigmarho = sigmar = 2, wavelength about 4), domain [-48, 48] spacing 1.0,
+# level radii 34 (spacing 0.5) and 4 (0.25), detectors r = 14, 20, 30, t_final 40.
+# Time::dtfac = 0.34.
+ActiveThorns = "
+  ADMBase
+  AEILocalInterp
+  Boundary
+  Carpet
+  CarpetInterp
+  CarpetIOASCII
+  CarpetIOBasic
+  CarpetLib
+  CarpetReduce
+  CarpetRegrid2
+  CartGrid3D
+  CoordBase
+  CoordGauge
+  Dissipation
+  EllBase
+  SpaceMask
+  SphericalSurface
+  EllSOR
+  Fortran
+  GenericFD
+  IDBrillData
+  InitBase
+  IOUtil
+  LeanBSSNMoL
+  LocalInterp
+  LocalReduce
+  LoopControl
+  MoL
+  Multipole
+  NaNChecker
+  NewRad
+  StaticConformal
+  SummationByParts
+  SymBase
+  TerminationTrigger
+  Time
+  TimerReport
+  TmunuBase
+  WeylScal4
+"
+
+CartGrid3D::type                     = "coordbase"
+Carpet::domain_from_coordbase        = yes
+CoordBase::domainsize                = "minmax"
+CoordBase::xmin                      = -48.0
+CoordBase::ymin                      = -48.0
+CoordBase::zmin                      = -48.0
+CoordBase::xmax                      =  48.0
+CoordBase::ymax                      =  48.0
+CoordBase::zmax                      =  48.0
+CoordBase::dx                        =   1.0
+CoordBase::dy                        =   1.0
+CoordBase::dz                        =   1.0
+
+driver::ghost_size                   = 3
+CoordBase::boundary_size_x_lower     = 3
+CoordBase::boundary_size_y_lower     = 3
+CoordBase::boundary_size_z_lower     = 3
+CoordBase::boundary_size_x_upper     = 3
+CoordBase::boundary_size_y_upper     = 3
+CoordBase::boundary_size_z_upper     = 3
+CoordBase::boundary_shiftout_x_lower = 0
+CoordBase::boundary_shiftout_y_lower = 0
+CoordBase::boundary_shiftout_z_lower = 0
+CoordBase::boundary_shiftout_x_upper = 0
+CoordBase::boundary_shiftout_y_upper = 0
+CoordBase::boundary_shiftout_z_upper = 0
+
+Carpet::max_refinement_levels        = 3
+Carpet::time_refinement_factors      = "[1, 2, 4]"
+Carpet::use_buffer_zones             = no
+Carpet::use_tapered_grids            = no
+Carpet::hermite_dense_output         = yes
+Carpet::use_time_interpolation       = no
+Carpet::use_final_copy               = yes
+Carpet::adaptive_stepsize            = no
+Carpet::prolongation_order_space     = 5
+Carpet::prolongation_order_time      = 2
+Carpet::num_integrator_substeps      = 4
+Carpet::init_fill_timelevels         = yes
+Carpet::init_3_timelevels            = no
+Carpet::poison_new_timelevels        = yes
+Carpet::check_for_poison             = no
+Carpet::grid_structure_filename      = "carpet-grid-structure"
+CarpetLib::poison_new_memory         = yes
+
+CarpetRegrid2::num_centres            = 1
+CarpetRegrid2::num_levels_1           = 3
+CarpetRegrid2::radius_1[1]            = 34.0
+CarpetRegrid2::radius_1[2]            = 4.0
+CarpetRegrid2::regrid_every           = 0
+CarpetRegrid2::freeze_unaligned_levels = yes
+
+Time::dtfac                          = 0.45
+
+ADMBase::initial_data                = "brilldata"
+ADMBase::metric_type                 = "physical"
+ADMBase::initial_lapse               = "one"
+ADMBase::initial_shift               = "zero"
+ADMBase::initial_dtlapse             = "zero"
+ADMBase::initial_dtshift             = "zero"
+ADMBase::lapse_timelevels            = 3
+ADMBase::shift_timelevels            = 3
+ADMBase::metric_timelevels           = 3
+ADMBase::evolved_timelevels          = 3
+ADMBase::evolution_method            = "LeanBSSNMoL"
+ADMBase::lapse_evolution_method      = "LeanBSSNMoL"
+ADMBase::shift_evolution_method      = "LeanBSSNMoL"
+ADMBase::dtlapse_evolution_method    = "LeanBSSNMoL"
+ADMBase::dtshift_evolution_method    = "LeanBSSNMoL"
+
+InitBase::initial_data_setup_method  = "init_some_levels"
+
+IDBrillData::q_function              = "gundlach"
+IDBrillData::gundlach_a              = 0.1
+IDBrillData::gundlach_b              = 2
+IDBrillData::gundlach_sigmarho       = 2.0
+IDBrillData::gundlach_r0             = 0.0
+IDBrillData::gundlach_c              = 2
+IDBrillData::gundlach_sigmar         = 2.0
+IDBrillData::brill3d_d               = 0.0
+IDBrillData::solver                  = "sor"
+IDBrillData::bound                   = "robin"
+IDBrillData::thresh                  = 1.0e-6
+IDBrillData::sor_maxit               = 20000
+
+TmunuBase::stress_energy_storage     = no
+TmunuBase::stress_energy_at_RHS      = no
+
+LeanBSSNMoL::impose_conf_fac_floor_at_initial = yes
+LeanBSSNMoL::eta_beta                = 1.0
+LeanBSSNMoL::eta_transition          = no
+LeanBSSNMoL::conf_fac_floor          = 1.0e-4
+LeanBSSNMoL::derivs_order            = 4
+LeanBSSNMoL::use_advection_stencils  = yes
+LeanBSSNMoL::calculate_constraints   = yes
+
+Dissipation::order                   = 5
+Dissipation::epsdis                  = 0.2
+Dissipation::vars                    = "
+  ADMBase::lapse
+  ADMBase::shift
+  LeanBSSNMoL::conf_fac
+  LeanBSSNMoL::hmetric
+  LeanBSSNMoL::hcurv
+  LeanBSSNMoL::trk
+  LeanBSSNMoL::gammat
+"
+
+MoL::ODE_Method                      = "RK4-2(3)"
+MoL::MoL_Intermediate_Steps          = 3
+MoL::MoL_Num_Scratch_Levels          = 1
+MoL::hermite_rhs_storage             = yes
+MoL::msrk_rhs_storage                = yes
+
+WeylScal4::fdOrder                   = 4
+
+Multipole::nradii                    = 3
+Multipole::radius[0]                 = 14.0
+Multipole::radius[1]                 = 20.0
+Multipole::radius[2]                 = 30.0
+Multipole::ntheta                    = 40
+Multipole::nphi                      = 80
+Multipole::variables                 = "WeylScal4::Psi4r{sw=-2 cmplx='WeylScal4::Psi4i' name='psi4'}"
+Multipole::integration_method        = "midpoint"
+Multipole::out_every                 = 2
+Multipole::l_max                     = 4
+Multipole::output_hdf5               = no
+Multipole::output_ascii              = yes
+Multipole::out_dir                   = "mp"
+
+IO::out_dir                          = "."
+IO::out_fileinfo                     = "none"
+IO::parfile_write                    = no
+IO::out_every                        = 8
+IOBasic::outInfo_every               = 8
+IOBasic::outInfo_reductions          = "minimum maximum"
+IOBasic::outInfo_vars                = "
+  LeanBSSNMoL::conf_fac
+  WeylScal4::Psi4r
+"
+IOASCII::out1D_every                 = 0
+CarpetIOASCII::compact_format        = no
+
+NaNChecker::check_every              = 16
+NaNChecker::check_after              = 0
+NaNChecker::report_max               = 10
+NaNChecker::action_if_found          = "terminate"
+NaNChecker::check_vars               = "
+  ADMBase::lapse
+  ADMBase::shift
+  LeanBSSNMoL::conf_fac
+  LeanBSSNMoL::hmetric
+  LeanBSSNMoL::hcurv
+  LeanBSSNMoL::trk
+  LeanBSSNMoL::gammat
+"
+
+TimerReport::out_every               = 0
+
+TerminationTrigger::max_walltime = 1.5
+TerminationTrigger::on_remaining_walltime        = 10
+TerminationTrigger::output_remtime_every_minutes = 30
+TerminationTrigger::termination_from_file        = no
+TerminationTrigger::termination_file             = "terminate.txt"
+TerminationTrigger::create_termination_file      = no
+
+Cactus::cctk_full_warnings           = yes
+Cactus::highlight_warning_messages   = no
+Cactus::terminate                    = "time"
+Cactus::cctk_final_time              = 40
+Carpet::use_csamr                    = no
+
+# rerun1 (2026-12-11): big-table rerun of brill-hermite-rk421b on one build.
+MoL::hermite_skip_finest_endpoint    = yes
+MoL::hermite_endpoint_slope          = "dense"
+MoL::hermite_predict_slots           = 21
+
+# Constraints only every 28 iterations
+LeanBSSNMoL::calculate_constraints_every = 28

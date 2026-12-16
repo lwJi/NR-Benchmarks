@@ -6,6 +6,8 @@ can compare runs and learn from each other's choices.
 
 **[Q1 binary black hole results](Q1/README.md)** · [Add a run](Q1/README.md#add-a-run)
 
+**[BW Brill wave results](BW/README.md)** · [Add a run](BW/README.md#add-a-run)
+
 Contributions from any code are welcome. If you've already run Q1, you can
 share your result at the resolution you used.
 
