@@ -10,6 +10,10 @@ all nodes.
 
 The Vista run started from an iteration-zero checkpoint and advanced
 600 M in 15,741.8 seconds (CarpetX total evolution time).
+The [thornlist](Z4cowGPU/q1-Z4cowGPU-N4-600M.th) used to build the Vista
+executable points to the upstream SpacetimeX and CarpetX repositories.
+For this run, use the fork commits linked in **Version**.
+
 The waveform file contains 2,880 samples of the (ℓ, m) = (2, 2) mode of Ψ₄
 at r = 60 M. Its three whitespace-separated columns give simulation time
 t/M and the real and imaginary parts of M²Ψ₄²², without radius scaling.
