@@ -39,7 +39,9 @@ pulse on a mesh-refined grid without the cost of a binary.
 Each file `mp_psi4_l<ℓ>_m<m>_r<r>.asc` holds one mode Ψ₄^{ℓm} at extraction
 radius r, written by `Multipole`. Its three whitespace-separated columns
 give simulation time t, and the real and imaginary parts of Ψ₄^{ℓm}, without
-radius scaling and without a header. The run samples every 0.225 in time,
+radius scaling and without a header. Plot one mode, or every mode in the
+directory, with
+[`scripts/plot_bw_waveform.py`](../scripts/plot_bw_waveform.py). The run samples every 0.225 in time,
 179 samples to t = 40.05. Spheres use 40 × 80 points in θ × φ with midpoint
 integration. The data are axisymmetric, so (ℓ, m) = (2, 0) carries the wave,
 peaking at |Ψ₄| = 6.3 × 10⁻³ at r = 30. The Cartesian grid has four-fold
