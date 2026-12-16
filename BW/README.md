@@ -34,8 +34,6 @@ pulse on a mesh-refined grid without the cost of a binary.
 - **Duration and output.** Evolve to t = 40. Decompose Ψ₄ into spin-weight −2
   spherical harmonics up to ℓ = 4 on spheres of radius 14, 20 and 30.
 
-Other resolutions, gauges and refinement layouts are welcome. Say which you used.
-
 ## Waveform data
 
 Each file `mp_psi4_l<ℓ>_m<m>_r<r>.asc` holds one mode Ψ₄^{ℓm} at extraction
